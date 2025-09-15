@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soundy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="Fonts/MusicalTone-7BJ4A.otf" as="font" type="font/otf" crossorigin>
+</head>
+<body>
+
+
+
+<main>
+
+        <form class="form">
+            <div class="soundy">
+                <a href="info.html">
+                    <h1>Soundy</h1>
+                </a>
+            </div>
+            
+            <div class="controlPanel">
+                <div class="section">
+                    <label for="shapes">Nástroje:</label>
+                    <select id="shapes" style="display:none;">
+                        <option value="1">Kruh</option>
+                        <option value="2">Čtverec</option>
+                        <option value="3">Obdélník</option>
+                        <option value="4">Trojúhelník</option>
+                        <option value="5">Pravý trojúhelník</option>
+                        <option value="6">Linie</option>
+                        <option value="7">Křivka</option>
+                        <option value="10">Synus</option>
+                        <option value="8">Guma</option>
+                        <option value="9">Přesun</option>
+                        <option value="11">Půlkruh</option>
+                        <option value="12">Čtvrtkruh</option>
+                        <option value="13">Pětiúhelník</option>
+                        <option value="14">Šestiúhelník</option>
+                        <option value="15">Oblouk</option>
+                        <option value="16">Ovál</option>
+                        <option value="17">Letterismus</option>
+                        <option value="18">Lissajousova křivka</option>
+                        <option value="19">Spirála</option>
+                        <option value="20">Random</option>
+                    </select>
+
+                    <div class="tool-options" id="shapeOptions">
+                        <div class="tool-box" data-value="1" title="Kruh">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="11" title="Půlkruh">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 20 A8 8 0 0 1 20 20 L4 20 Z" stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="12" title="Čtvrtkruh">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 20 A16 16 0 0 1 20 4 L20 20 Z" stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="15" title="Oblouk">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 2 A19 19 0 0 1 22 21 H9 A5 5 0 0 0 4 16 A1 1 0 0 1 3 15 V3 A1 1 0 0 1 3 2 Z" 
+                                    stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="16" title="Ovál">
+                                <svg viewBox="0 0 24 24">
+                                    <ellipse cx="12" cy="12" rx="10" ry="6" stroke="black" fill="none" stroke-width="2"/>
+                                </svg>
+                        </div>
+                        <div class="tool-box" data-value="2" title="Čtverec">
+                        <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="3" title="Obdélník">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="13" title="Pětiúhelník">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="12,3 21,9 17,21 7,21 3,9" stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="14" title="Šestiúhelník">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="7,3 17,3 22,12 17,21 7,21 2,12" stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="4" title="Trojúhelník">
+                        <svg viewBox="0 0 24 24"><polygon points="12,4 20,20 4,20" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="5" title="Pravý trojúhelník">
+                        <svg viewBox="0 0 24 24"><polygon points="4,4 20,20 4,20" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="6" title="Linie">
+                        <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="4" stroke="black" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="7" title="Křivka">
+                        <svg viewBox="0 0 24 24"><path d="M4 18 C8 4, 16 4, 20 18" stroke="black" fill="none" stroke-width="2"/></svg>
+                        </div>
+                        <div class="tool-box" data-value="10" title="Synus">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 12 C6 4, 18 20, 22 12" stroke="black" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="18" title="Lissajousova křivka">
+                           <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- jednoduchá hladká osmička -->
+                                <path d="M4 12 C4 4, 12 4, 12 12
+                                        C12 20, 20 20, 20 12
+                                        C20 4, 12 4, 12 12
+                                        C12 20, 4 20, 4 12"
+                                    stroke="black" fill="none" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="tool-box" data-value="19" title="Spirála">
+                            <svg viewBox="-1 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                                fill="#000000">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+
+                                </g><g id="SVGRepo_iconCarrier"> <title> spiral [#30]</title> <desc>Created with Sketch.</desc> <defs> </defs> 
+                                    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="Dribbble-Light-Preview" 
+                                        transform="translate(-381.000000, -8039.000000)" fill="#000000"> <g id="icons" transform="translate(56.000000, 160.000000)">
+                                            <path d="M336.622775,7895.01452 C333.022714,7895.3213 329.929083,7892.89808 329.177444,7889.58357 C328.445822,7886.35728 330.675718,7883.02874 333.977526,7883.00969 C336.468644,7882.99565 338.540405,7884.8043 338.941747,7887.1814 C339.245004,7888.98202 338.148072,7890.82275 336.33453,7891.01324 C334.529995,7891.20273 333.0067,7889.7911 333.0067,7888.02256 C333.0067,7887.46914 333.455081,7887.01999 334.007551,7887.01999 C334.560021,7887.01999 335.008402,7887.46914 335.008402,7888.02256 C335.008402,7888.57598 335.456783,7889.02513 336.009253,7889.02513 C336.561723,7889.02513 337.010104,7888.57598 337.010104,7888.02256 C337.010104,7886.25402 335.486809,7884.84239 333.682275,7885.03188 C331.868733,7885.22337 330.7718,7887.0631 331.075058,7888.86372 C331.476399,7891.24183 333.548161,7893.04947 336.039279,7893.03543 C339.341086,7893.01638 341.570982,7889.68784 340.83936,7886.46155 C339.941597,7882.49938 335.695987,7879.81147 331.240198,7881.5369 C328.964263,7882.41716 327.340883,7884.52758 327.062646,7886.95582 C326.472144,7892.11507 330.230339,7896.53241 335.138513,7897.00463 C335.637937,7897.05275 336.009253,7897.49088 336.009253,7897.99417 C336.009253,7898.5917 335.488811,7899.05489 334.894305,7898.99474 C329.388624,7898.44031 325.07996,7893.82346 325.000893,7888.18097 C324.940842,7883.91401 327.915371,7880.06111 332.086918,7879.1989 C
+                                            337.477502,7878.08404 342.265573,7881.79657 342.935142,7886.81546 C343.469596,7890.82075 340.642192,7894.67164 336.622775,7895.01452" 
+                                            id="-spiral-[#30]"> </path> </g> </g> </g> </g>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="17" title="Dada text">
+                             <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <text x="50%" y="50%" 
+                                    font-size="16" 
+                                    font-family="Arial" 
+                                    stroke="black" 
+                                    fill="none"
+                                    text-anchor="middle" 
+                                    dominant-baseline="middle">A</text>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="20" title="Random">
+                             <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <text x="50%" y="50%" 
+                                    font-size="16" 
+                                    font-family="Arial" 
+                                    stroke="black" 
+                                    fill="none"
+                                    text-anchor="middle" 
+                                    dominant-baseline="middle">R</text>
+                            </svg>
+                        </div>
+                        <div class="tool-box" data-value="8" title="Guma">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3.5 14.8a3 3 0 0 0 0 4.24l2.46 2.46a3 3 0 0 0 4.24 0l8.06-8.06a3 3 0 0 0 0-4.24L15.8 6.7a3 3 0 0 0-4.24 0l-8.06 8.1z"/>
+                            <path d="M9.2 20.5l6.3-6.3"/>
+                            <path d="M2 22h9"/>
+                        </svg>
+                        </div>
+                        <div class="tool-box" data-value="9" title="Přesun">
+                        <svg viewBox="0 0 24 24"><path d="M12 2 L12 22 M2 12 L22 12" stroke="black" stroke-width="2"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <label for="stroke">Ohraničení:</label>
+                    <select id="stroke" style="display:none;">
+                        <option value="1">Zapnout</option>
+                        <option value="2">Vypnout</option>
+                    </select>
+
+                    <div class="stroke-options" id="strokeOptions">
+                        <div class="stroke-box" data-value="1" title="Zapnout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        </div>
+                        <div class="stroke-box" data-value="2" title="Vypnout">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </div>
+                    </div>
+                    </div>
+                
+                <div class="section">
+                    <label for="color">Barvy:</label>
+                    <select id="color" style="display:none;">
+                        <option value="1">Černá</option>
+                        <option value="2">Bílá</option>
+                        <option value="3">Červená</option>
+                        <option value="4">Modrá</option>
+                        <option value="5">Žlutá</option>
+                        <option value="6">Random</option>
+                    </select>
+                    <div class="color-options" id="colorOptions">
+                        <div class="color-box" data-value="1" title="Černá" style="background:black"></div>
+                        <div class="color-box" data-value="2" title="Bílá" style="background:white"></div>
+                        <div class="color-box" data-value="3" title="Červená" style="background:red"></div>
+                        <div class="color-box" data-value="4" title="Modrá" style="background:blue"></div>
+                        <div class="color-box" data-value="5" title="Žlutá" style="background:yellow"></div>
+                        <div class="color-box" data-value="6" title="Random" style="background: linear-gradient(45deg, rgba(0,0,255,1), rgba(255,0,0,1), rgba(255,255,0,1))";></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <label for="colorMix">Mixidová paleta:</label>
+                    <select id="colorMix" style="display:none;">
+                        <option value="0">Prázdná</option>
+                        <option value="1">Černá</option>
+                        <option value="2">Bílá</option>
+                        <option value="3">Červená</option>
+                        <option value="4">Modrá</option>
+                        <option value="5">Žlutá</option>
+                        <option value="6">Mega random</option>
+                    </select>
+                    <div class="color-options" id="colorMixOptions">
+                        <div class="color-box" data-value="0" title="prázdná" style="background:snow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </div>
+                        <div class="color-box" data-value="1" title="Černá" style="background:black"></div>
+                        <div class="color-box" data-value="2" title="Bílá" style="background:white"></div>
+                        <div class="color-box" data-value="3" title="Červená" style="background:red"></div>
+                        <div class="color-box" data-value="4" title="Modrá" style="background:blue"></div>
+                        <div class="color-box" data-value="5" title="Žlutá" style="background:yellow"></div>
+                        <div class="color-box" data-value="6" title="Mega Random" style="background:linear-gradient(45deg, red, blue)"></div>
+                    </div>
+                </div>
+
+                <label for="colorPreview">Namíchaná barva:</label>
+                <div class="colorPreview" id="colorPreview"></div>
+
+                <div class="section"> 
+                    <label for="transparency">Průhlednost:</label>
+                    <input type="range" id="transparency" min="0.25" max="1" step="0.01" value="1" style="background: blueviolet;">
+                    <span id="transparencyValue">1</span>   
+                </div>
+
+                <div class="section">
+                    <label for="rotation">Rotace:</label>
+                    <input type="range" id="rotation" min="0" max="360" step="5" value="0" style="background: #ddd;">
+                    <span id="rotationValue">0°</span>
+                </div>
+
+                <div class="section">
+                    <label for="size">Velikost:</label>
+                    <input type="range" id="size" min="1" max="250" step="1" value="50" style="background: linear-gradient(to right, blueviolet 0%, blueviolet 20%, #ddd 21%, #ddd 100%);" >
+                    <span id="sizeValue">50</span>
+                </div>
+
+                <div class="section">
+                    <label for="width">Ohraničení:</label>
+                    <input type="range" id="width" min="1" max="10" step="1" value="2" style="background: linear-gradient(to right, blueviolet 0%, blueviolet 20%, #ddd 21%, #ddd 100%);">
+                    <span id="widthValue">2</span>
+                </div>
+                
+                <div class="section">
+                    <label for="background">Pozadí:</label>
+                    <select id="background">
+                        <option value="1">Bílá </option>
+                        <option value="2">Černá</option>
+                        <option value="3">Šachovnice</option>
+                        <option value="4">Dots</option>
+                        <option value="11">Cubism</option>
+                        <option value="12">Mosaic</option>
+                        <option value="9">Dada</option>
+                        <option value="10">Modern Dada</option>
+                        
+                    </select>
+                </div>
+            </div>
+            
+            <div class="buttons">                
+                <button type="button" id="saveCanvas">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.75V16.5L12 14.25 7.5 16.5V3.75m9 0H18A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75h1.5m9 0h-9" />
+                    </svg>
+
+                </button>   
+                <button type="button" id="clearCanvas"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673
+                                a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397
+                                m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397
+                                m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0
+                                c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                 </button>
+                <button type="button" id="back">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
+                    </svg>
+
+                </button>
+            </div>
+            
+        </form>
+
+        <audio id="violin" src="Tone/Violin/mixkit-orchestral-violin-jingle-2280.wav" preload="auto"></audio>
+        <audio id="piano3" src="Tone/Piano/piano3.wav" preload="auto"></audio>
+        <audio id="clarinet" src="Tone/Clarinet/clarinet.wav" preload="auto"></audio>
+        <audio id="ukulele" src="Tone/Ukulele/ukulele.mp3" preload="auto"></audio>
+        <audio id="vibraphone" src="Tone/Vibraphone/vibrafon.wav" preload="auto"></audio>
+        <audio id="vibraphone2" src="Tone/Vibraphone/vibrafon2.mp3" preload="auto"></audio>
+        <audio id="green" src="Tone/Green - flute/145457__soughtaftersounds__pizzicato-orchestral-roll-6.mp3" preload="auto"></audio>
+        <audio id="green2" src="Tone/Green - flute/374503__sgossner__violin-section-pizzicato-b5-vlnens_pizz_b4_v2_rr1.wav" preload="auto"></audio>
+        <audio id="mystic" src="Tone/Mystic - flute/mystic flute.mp3" preload="auto"></audio>
+        <audio id="mystic2" src="Tone/Mystic - flute/mystic flute2.mp3" preload="auto"></audio>
+        <audio id="bass2" src="Tone/Bass/383934__multitonbits__bs_electricity-bass-1.wav" preload="auto"></audio>
+        <audio id="cello" src="Tone/Violin/violin cello.wav" preload="auto"></audio>
+        <audio id="trumpet" src="Tone/Trumpet/656174__pietermelisse__straight-mute-trumpet.mp3" preload="auto"></audio>
+        <audio id="harp" src="Tone/Harp/Harp.wav" preload="auto"></audio>
+        <audio id="harp2" src="Tone/Harp/Harp2.wav" preload="auto"></audio>
+        <audio id="bell" src="Tone/Bells/448501__faranta__handbell_d.flac" preload="auto"></audio>
+        <audio id="flute" src="Tone/Flute/mixkit-flute-cell-phone-alert-2315.wav" preload="auto"></audio>
+        <audio id="flute2" src="Tone/Flute/mixkit-flute-mobile-phone-notification-alert-2316.wav" preload="auto"></audio>
+        <audio id="xylo" src="Tone/Xylo/C4_ff.flac" preload="auto"></audio>
+        <audio id="xylo2" src="Tone/Xylo/C3_pp.flac" preload="auto"></audio>
+        <audio id="xylo3" src="Tone/Xylo/C5_ff.flac" preload="auto"></audio>
+        <audio id="xylo4" src="Tone/Xylo/C5_pp.flac" preload="auto"></audio>
+        <audio id="eletric" src="Tone/Guitar/červená - kytara.wav" preload="auto"></audio>
+        <audio id="black" src="Tone/Black dada/mixkit-cinematic-glitch-trailer-1021.wav" preload="auto"></audio>
+        <audio id="black2" src="Tone/Black dada/mixkit-explainer-video-foley-projector-hybrid-film-antique-fade-pitch-bend-3012.wav" preload="auto"></audio>
+        <audio id="black3" src="Tone/Black dada/mixkit-losing-piano-2024.wav" preload="auto"></audio>
+        <audio id="black4" src="Tone/Black dada/mixkit-radio-static-fx-2561.wav" preload="auto"></audio>
+        <audio id="black5" src="Tone/Black dada/zapsplat_cartoon_anime_bass_drop_tremolo_77784.mp3" preload="auto"></audio>
+        <audio id="black6" src="Tone/Black dada/mixkit-falling-male-scream-391.wav" preload="auto"></audio>
+        <audio id="white" src="Tone/White dada/677856__el_boss__game-saved-writing-and-scribbling-sound.wav" preload="auto"></audio>
+        <audio id="white2" src="Tone/White dada/731484_spaghetto87_paper_rustling_03 (mp3cut.net).wav" preload="auto"></audio>
+        <audio id="blue" src="Tone/Blue dada/352794__cabled_mess__bottle-blown-10.wav" preload="auto"></audio>
+        <audio id="blue2" src="Tone/Blue dada/rain.wav" preload="auto"></audio>
+        <audio id="red" src="Tone/Red dada/324844__reitanna__furbish-i-love-you.wav" preload="auto"></audio>
+        <audio id="red2" src="Tone/Red dada/792609__sadiquecat__harmonica-c-front-exit-mic-blow-3.wav" preload="auto"></audio>
+        <audio id="red3" src="Tone/Red dada/Angry.wav" preload="auto"></audio>
+        <audio id="red4" src="Tone/Red dada/Resident Evil 7.mp3" preload="auto"></audio>
+        <audio id="yellow" src="Tone/Yellow dada/180533__suz_soundcreations__light_bulb_switch_on2_44_16.wav" preload="auto"></audio>
+        <audio id="yellow2" src="Tone/Yellow dada/197973__macsounds1__whistle-project-3.wav" preload="auto"></audio>
+        <audio id="yellow3" src="Tone/Yellow dada/mixkit-classic-short-alarm-993.wav" preload="auto"></audio>
+        <audio id="grey" src="Tone/Grey dada/474407_rattazoom_girandola-2 (mp3cut.net).wav" preload="auto"></audio>
+        <audio id="grey2" src="Tone/Grey dada/483157_f-r-a-g-i-l-e_specific-touchscreen-toy-vocal-samples (mp3cut.net).m4a" preload="auto"></audio>
+        <audio id="darkRed" src="Tone/Dark red/734124__magicalmysticva__senpai-cute-anime-girl-voice-sound-effect-voiced-by-magicalmysticva.mp3" preload="auto"></audio>
+        <audio id="darkRed3" src="Tone/Dark red/51832__greg-baumont__wine-bottle-opening-cahors-le-grand-coyrou-reserve-2002.wav" preload="auto"></audio>
+        <audio id="pink" src="Tone/Pink/253265__poissonmort__toy-records99-k13.wav" preload="auto"></audio>
+        <audio id="pink2" src="Tone/Pink/273926__lemonjolly__cute-girl-laugh2.wav" preload="auto"></audio>
+        <audio id="pink3" src="Tone/Pink/396195__plasterbrain__cute-question-mark.flac" preload="auto"></audio>
+        <audio id="pink4" src="Tone/Pink/658568__darknightprincess__cute-anime-girl-woah-sound-effect.mp3" preload="auto"></audio>
+        <audio id="darkBlue" src="Tone/Dark blue/324562_univ_lyon3_saly_margaux_2015_2016_underwater_breathing (mp3cut.net).wav" preload="auto"></audio>
+        <audio id="darkBlue2" src="Tone/Dark blue/46887_alphahog_djt5 (mp3cut.net).mp3" preload="auto"></audio>
+        <audio id="darkBlue3" src="Tone/Dark blue/493072_hisoul_07-stream-calm-streak-trickling-bubbles-flowing-underwater-dive-deep-2-freebie (mp3cut.net).wav" preload="auto"></audio>
+        <audio id="olive" src="Tone/Olive dada/650208__alba_mac__haa-01.wav" preload="auto"></audio>
+        <audio id="olive2" src="Tone/Olive dada/727594__scpsea__zombie-camel-bellow.wav" preload="auto"></audio>
+        <audio id="green11" src="Tone/Green dada/444005__cfran789__crunching-leaves.m4a" preload="auto"></audio>
+        <audio id="green12" src="Tone/Green dada/613316_martinabg_varna-birds-singing-garden (mp3cut.net).mp3" preload="auto"></audio>
+        <audio id="green13" src="Tone/Green dada/740144__fossarts__stepping-on-grass-1.wav" preload="auto"></audio>
+        <audio id="green14" src="Tone/Green dada/697832_soundshmyak_frog-chorus-ambience-nature-animals (mp3cut.net).wav" preload="auto"></audio>
+        <audio id="lightBlue" src="Tone/Light blue dada/42095_fauxpress_bell-meditation (mp3cut.net).mp3" preload="auto"></audio>
+        <audio id="lightBlue2" src="Tone/Light blue dada/436971__creeeeak__ice-sounds6.wav" preload="auto"></audio>
+        <audio id="cream" src="Tone/Cream dada/475734__dogwomble__rubber-chicken-1.wav" preload="auto"></audio>
+        <audio id="cream2" src="Tone/Cream dada/648313__cpfcfan10__vinyl-surface-noise-crackle-and-pop.wav" preload="auto"></audio>
+        <audio id="cream3" src="Tone/Cream dada/807942__mbanga__fire-crackling-woodwick-candle.wav" preload="auto"></audio>
+        <audio id="violet" src="Tone/Violet dada/646948__lexanauk__peacock-july-2022.mp3" preload="auto"></audio>
+        <audio id="violet2" src="Tone/Violet dada/69508__zixem__owl-1.wav" preload="auto"></audio>
+        <audio id="violet3" src="Tone/Violet dada/mixkit-doorbell-tone-2864.wav" preload="auto"></audio>
+        <audio id="lightBlue3" src="Tone/Light blue dada/476224__thesoundmakerqueen__thank-you-vary-much.mp3" preload="auto"></audio>
+        <audio id="orange" src="Tone/Orange dada/385964__minituffy__orange-hard-squeeze.wav" preload="auto"></audio>
+        <audio id="orange2" src="Tone/Orange dada/482883__thesoundmakerqueen__hello-taki-requested.mp3" preload="auto"></audio>
+        <audio id="orange3" src="Tone/Orange dada/51439__vibe_crc__keys_dropped.wav" preload="auto"></audio>
+        <audio id="jazz" src="Tone/Jazz/black.wav" preload="auto">1</audio>
+        <audio id="jazz2" src="Tone/Jazz/white.wav" preload="auto">2</audio>
+        <audio id="jazz3" src="Tone/Jazz/red.wav" preload="auto">3</audio>
+        <audio id="jazz4" src="Tone/Jazz/blue.wav" preload="auto">4</audio>
+        <audio id="jazz5" src="Tone/Jazz/yellow.wav" preload="auto">5</audio>
+        <audio id="jazz6" src="Tone/Jazz/grey.wav" preload="auto">6</audio>
+        <audio id="jazz7" src="Tone/Jazz/dark red.mp3" preload="auto">7</audio>
+        <audio id="jazz8" src="Tone/Jazz/dark blue.mp3" preload="auto">8</audio>
+        <audio id="jazz9" src="Tone/Jazz/olive.wav" preload="auto">9</audio>
+        <audio id="jazz10" src="Tone/Jazz/pink.m4a" preload="auto"></audio>
+        <audio id="jazz11" src="Tone/Jazz/light blue.wav" preload="auto"></audio>
+        <audio id="jazz12" src="Tone/Jazz/cream.wav" preload="auto"></audio>
+        <audio id="jazz13" src="Tone/Jazz/viollet.mp3" preload="auto"></audio>
+        <audio id="jazz14" src="Tone/Jazz/orange.wav" preload="auto"></audio>
+        <audio id="jazz15" src="Tone/Jazz/green.wav" preload="auto"></audio>
+
+        
+        <div class="screen">
+            <canvas id="canvas"></canvas>
+        </div>
+    
+
+<script src="script.js" defer>
+</script>
+
+</body>
+</html>
